@@ -1,0 +1,22 @@
+REJECTED
+libbpf: prog 'xdp_stats1_func': BPF program load failed: -EACCES
+libbpf: prog 'xdp_stats1_func': -- BEGIN PROG LOAD LOG --
+0: R1=ctx() R10=fp0
+; int  xdp_stats1_func(struct xdp_md *ctx) @ v2_nullcheck.c:26
+0: (b4) w1 = 2                        ; R1=2
+; __u32 key = XDP_PASS; /* XDP_PASS = 2 */ @ v2_nullcheck.c:31
+1: (63) *(u32 *)(r10 -4) = r1         ; R1=2 R10=fp0 fp-8=mmmm????
+2: (bf) r2 = r10                      ; R2=fp0 R10=fp0
+3: (07) r2 += -4                      ; R2=fp-4
+; rec = bpf_map_lookup_elem(&xdp_stats_map, &key); @ v2_nullcheck.c:34
+4: (18) r1 = 0xffff0000c1eb6400       ; R1=map_ptr(map=xdp_stats_map,ks=4,vs=8)
+6: (85) call bpf_map_lookup_elem#1    ; R0=map_value_or_null(id=1,map=xdp_stats_map,ks=4,vs=8)
+7: (b7) r1 = 1                        ; R1=1
+; lock_xadd(&rec->rx_packets, 1); @ v2_nullcheck.c:48
+8: (db) r1 = atomic64_fetch_add((u64 *)(r0 +0), r1)
+R0 invalid mem access 'map_value_or_null'
+processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+-- END PROG LOAD LOG --
+libbpf: prog 'xdp_stats1_func': failed to load: -EACCES
+libbpf: failed to load object 'build/v2_nullcheck.o'
+Error: failed to load object file
