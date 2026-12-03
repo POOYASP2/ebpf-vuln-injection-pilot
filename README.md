@@ -12,7 +12,7 @@ two copies with one weakness each (`variants/`):
 
 | Variant | CWE | Change |
 |---|---|---|
-| `v1_race.c` | CWE-667 | Atomic add on the shared counter replaced by `++` (race). |
+| `v1_race.c` | CWE-362 | Atomic add on the shared counter replaced by `++` (non-atomic read-modify-write race). |
 | `v2_nullcheck.c` | CWE-476 | NULL check after `bpf_map_lookup_elem()` removed (control). |
 
 ## Results

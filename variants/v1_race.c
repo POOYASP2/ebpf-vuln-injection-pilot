@@ -42,10 +42,8 @@ int  xdp_stats1_func(struct xdp_md *ctx)
 	/* Multiple CPUs can access data record. Thus, the accounting needs to
 	 * use an atomic operation.
 	 */
-	// This is atomic and safe.
+	// INJECTED: CWE-362, the atomic add is replaced by a non-atomic ++ (race)
 	// lock_xadd(&rec->rx_packets, 1);
-	
-	// For genreate race condition.
 	rec->rx_packets++;
 	/* Assignment#1: Add byte counters
 	 * - Hint look at struct xdp_md *ctx (copied below)
