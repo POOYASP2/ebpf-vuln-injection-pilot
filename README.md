@@ -25,8 +25,6 @@ two copies with one weakness each (`variants/`):
 
 - The race (v1) passes the verifier, and clang does not find it.
 - The verifier rejects v2, as expected (`R0 invalid mem access 'map_value_or_null'`).
-- To be sure that clang really ran, I checked that it analyzed the function,
-  and that it finds bugs in a small test file.
 
 Tested on Ubuntu 26.04, kernel 7.0, arm64, clang 21.1.8, bpftool v7.7.0.
 
