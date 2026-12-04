@@ -50,6 +50,7 @@ Results go to `results/`. The programs are only loaded, never attached.
 
 ## Next
 
+- Understand why the Clang Static Analyzer missed both variants.
 - More weakness types and more real eBPF programs.
 - Custom clang taint rules for packet data.
 - Run the programs with `BPF_PROG_TEST_RUN` to check that the race really loses updates.
